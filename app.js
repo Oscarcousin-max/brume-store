@@ -1,4 +1,4 @@
-/* Brume – panier + interface. Aucun cookie de suivi. */
+/* Brume – panier + interface. Clarity chargé seulement après accord. */
 var BRUME={price:39.99,old:45.99,name:"Brume – Brosse à cheveux brumisante",img:"/img/brume-brosse-fond-blanc-sm.webp",
 /* Lien de paiement sécurisé (Stripe Payment Link). À renseigner pour activer le paiement. */
 PAYMENT_LINK:""};
@@ -23,7 +23,11 @@ var t=e.target.closest("[data-thumb]");if(t){var im=document.getElementById("mai
 var b=document.getElementById("burger"),m=document.getElementById("menu");
 if(b)b.onclick=function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o)};
 var c=document.getElementById("cookie");
-try{if(!localStorage.getItem("brume_ok")){c.style.display="block"}}catch(e){}
-var ok=document.getElementById("cookie-ok");if(ok)ok.onclick=function(){try{localStorage.setItem("brume_ok","1")}catch(e){}c.style.display="none"};
+function clarity(){if(window.clarity)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zw49cwmf1m")}
+var cs=null;try{cs=localStorage.getItem("brume_consent")}catch(e){}
+if(cs==="yes")clarity();else if(!cs&&c){c.style.display="block"}
+function pick(v){try{localStorage.setItem("brume_consent",v)}catch(e){}c.style.display="none";if(v==="yes")clarity()}
+var ok=document.getElementById("cookie-ok");if(ok)ok.onclick=function(){pick("yes")};
+var no=document.getElementById("cookie-no");if(no)no.onclick=function(){pick("no")};
 paint();
 })();
