@@ -122,3 +122,5 @@ body.has-mbuy{padding-bottom:72px}.has-mbuy .cookie{bottom:88px}
 :focus-visible{outline:3px solid var(--deep);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .cookie .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+.gallery .spin{width:100%;height:auto;border-radius:14px;margin-top:14px;background:var(--lav2,#f0ecf8)}
