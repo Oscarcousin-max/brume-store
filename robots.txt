@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /panier/
+Sitemap: https://brume-store.vercel.app/sitemap.xml
